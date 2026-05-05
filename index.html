@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bienes y Raíces en la Isla de Margarita, Venezuela. Villas, apartamentos y casas frente al mar Caribe.">
+  <title>Isla Margarita – Bienes y Raíces</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="#inicio"      id="mob-link-inicio">Inicio</a>
+  <a href="#nosotros"    id="mob-link-nosotros">Nosotros</a>
+  <a href="#propiedades" id="mob-link-props">Propiedades</a>
+  <a href="#galeria"     id="mob-link-galeria">Galería</a>
+  <a href="#contacto"    id="mob-link-contacto">Contacto</a>
+  <div class="mobile-menu-bottom">
+    <button id="mob-theme" onclick="document.getElementById('theme-toggle').click()" style="background:rgba(255,255,255,.1);color:#fff;padding:8px 16px;border-radius:20px;font-size:.85rem;">🌙</button>
+    <select id="mob-lang" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 12px;font-size:.82rem;"
+      onchange="document.getElementById('lang-select').value=this.value;setLang(this.value)">
+      <option value="es">🇪🇸 Español</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="pt">🇧🇷 Português</option>
+      <option value="fr">🇫🇷 Français</option>
+    </select>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <div class="nav-logo-text">
+      <span id="nav-brand">Isla Margarita</span>
+      <span id="nav-tagline">Bienes y Raíces</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio"      id="nav-link-inicio">Inicio</a></li>
+    <li><a href="#nosotros"    id="nav-link-nosotros">Nosotros</a></li>
+    <li><a href="#propiedades" id="nav-link-props">Propiedades</a></li>
+    <li><a href="#galeria"     id="nav-link-galeria">Galería</a></li>
+    <li><a href="#contacto"    id="nav-link-contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-controls">
+    <select id="lang-select" class="lang-select" aria-label="Idioma">
+      <option value="es">🇪🇸 ES</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="pt">🇧🇷 PT</option>
+      <option value="fr">🇫🇷 FR</option>
+    </select>
+    <button id="theme-toggle" class="nav-icon-btn" title="Modo claro/oscuro" aria-label="Cambiar tema">🌙</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="inicio">
+  <video id="hero-video" autoplay muted loop playsinline class="hero-video" style="display:none"></video>
+  <div id="hero-fallback" class="hero-img-fallback"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="hero-eyebrow">✦ Isla de Margarita, Venezuela ✦</div>
+    <h1 class="hero-title" id="hero-titulo">Tu paraíso te espera en <em>Margarita</em></h1>
+    <p class="hero-subtitle" id="hero-subtitulo">Encuentra la propiedad perfecta en la perla del Caribe venezolano.</p>
+    <div class="hero-actions">
+      <a href="#propiedades" class="btn-primary" id="hero-btn-props">Ver Propiedades</a>
+      <a href="#contacto"    class="btn-outline"  id="hero-btn-contact">Hablar con un Asesor</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span id="hero-scroll-lbl">Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">150<span>+</span></div><div class="stat-label" id="stat-props">Propiedades</div></div>
+    <div class="stat-item"><div class="stat-num">12<span>+</span></div><div class="stat-label"  id="stat-exp">Años de Experiencia</div></div>
+    <div class="stat-item"><div class="stat-num">98<span>%</span></div><div class="stat-label"  id="stat-clientes">Clientes Satisfechos</div></div>
+    <div class="stat-item"><div class="stat-num">30<span>km</span></div><div class="stat-label" id="stat-costa">de Costa en Oferta</div></div>
+  </div>
+</div>
+
+<!-- ═══ NOSOTROS ═══ -->
+<section id="nosotros">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img id="about-img" src="img/prop1.png" alt="Villa en Margarita">
+      <div class="about-img-badge"><span class="num">No.1</span><span class="lbl">En Margarita</span></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label" id="about-label">Quiénes Somos</div>
+      <h2 class="section-title" id="about-title-wrap">La inmobiliaria de confianza en <em>Margarita</em></h2>
+      <p id="about-text">Somos la inmobiliaria de referencia en la Isla de Margarita.</p>
+      <div class="about-features">
+        <div class="about-feature"><div class="about-feature-icon">🌊</div><div class="about-feature-text"><strong id="about-f1-t">Propiedades frente al mar</strong><span id="about-f1-s">Las mejores ubicaciones</span></div></div>
+        <div class="about-feature"><div class="about-feature-icon">🤝</div><div class="about-feature-text"><strong id="about-f2-t">Asesoría personalizada</strong><span id="about-f2-s">Te acompañamos en cada paso</span></div></div>
+        <div class="about-feature"><div class="about-feature-icon">🔑</div><div class="about-feature-text"><strong id="about-f3-t">Trámites sin complicaciones</strong><span id="about-f3-s">Nuestro equipo legal gestiona todo</span></div></div>
+        <div class="about-feature"><div class="about-feature-icon">📈</div><div class="about-feature-text"><strong id="about-f4-t">Alta rentabilidad</strong><span id="about-f4-s">Inversión con retorno garantizado</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARALLAX ═══ -->
+<div class="parallax-section" id="parallax-img" style="background-image:url('img/hero.png')">
+  <div class="parallax-content">
+    <h2 id="parallax-title">Despierta con el Caribe frente a tu ventana</h2>
+    <p id="parallax-sub">Más de 300 días de sol al año, aguas cristalinas y la cultura vibrante de Venezuela te esperan.</p>
+    <a href="#propiedades" class="btn-primary" id="parallax-btn">Explorar Propiedades</a>
+  </div>
+</div>
+
+<!-- ═══ PROPIEDADES ═══ -->
+<section id="propiedades">
+  <div class="props-header">
+    <div>
+      <div class="section-label" id="props-label">Portafolio</div>
+      <h2 class="section-title" id="props-title">Nuestras <em>Propiedades</em></h2>
+    </div>
+    <div class="props-filters" id="props-filters">
+      <button class="filter-btn active" data-filter="todos" id="filter-all">Todas</button>
+      <button class="filter-btn" data-filter="venta"   id="filter-sale">Venta</button>
+      <button class="filter-btn" data-filter="alquiler" id="filter-rent">Alquiler</button>
+    </div>
+  </div>
+  <div class="props-grid" id="props-grid"></div>
+</section>
+
+<!-- ═══ GALERÍA / LUGARES ═══ -->
+<section id="galeria">
+  <div style="text-align:center;max-width:700px;margin:0 auto 50px;">
+    <div class="section-label" id="gallery-label">Descubre Margarita</div>
+    <h2 class="section-title" id="gallery-title">Lugares y <em>Experiencias</em></h2>
+    <p style="color:var(--muted);font-weight:400;line-height:1.8;font-size:.95rem;" id="gallery-sub">Conoce los rincones más hermosos de la Isla de Margarita</p>
+  </div>
+  <div class="props-filters" id="gallery-filters" style="justify-content:center;margin-bottom:28px;">
+    <button class="filter-btn active" data-gfilter="todos">Todos</button>
+    <button class="filter-btn" data-gfilter="Playa">🏖 Playa</button>
+    <button class="filter-btn" data-gfilter="Cultura">🏛 Cultura</button>
+    <button class="filter-btn" data-gfilter="Naturaleza">🌿 Naturaleza</button>
+    <button class="filter-btn" data-gfilter="Gastronomía">🍽 Gastronomía</button>
+    <button class="filter-btn" data-gfilter="Aventura">🏄 Aventura</button>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ═══ CONTACTO ═══ -->
+<section id="contacto">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="section-label" id="contact-label">Contáctanos</div>
+      <h2 class="section-title" id="contact-title">Hablemos de tu <em>propiedad ideal</em></h2>
+      <p id="contact-sub">Nuestro equipo está listo para ayudarte.</p>
+      <div class="contact-items">
+        <div class="contact-item"><div class="contact-icon">📱</div><div class="contact-item-text"><strong id="lbl-contact-wa">WhatsApp</strong><a id="contact-wa" href="#"><span id="contact-wa-text"></span></a></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-item-text"><strong id="lbl-contact-email">Email</strong><span id="contact-email-text"></span></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-item-text"><strong id="lbl-contact-tel">Teléfono</strong><span id="contact-tel-text"></span></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-item-text"><strong id="lbl-contact-dir">Dirección</strong><span id="contact-dir-text"></span></div></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label id="lbl-nombre">Nombre</label><input name="nombre" type="text" placeholder="Tu nombre" required></div>
+        <div class="form-group"><label id="lbl-tel">Teléfono</label><input name="telefono" type="tel" placeholder="+58 414..."></div>
+      </div>
+      <div class="form-group"><label id="lbl-email">Correo</label><input name="email" type="email" placeholder="tucorreo@email.com"></div>
+      <div class="form-group">
+        <label id="lbl-busca">¿Qué buscas?</label>
+        <select name="interes" id="form-interes">
+          <option value="">Selecciona una opción</option>
+          <option>Villa / Casa de playa</option>
+          <option>Apartamento con vista al mar</option>
+          <option>Casa en zona residencial</option>
+          <option>Terreno / Inversión</option>
+          <option>Alquiler vacacional</option>
+        </select>
+      </div>
+      <div class="form-group"><label id="lbl-msg">Mensaje</label><textarea name="mensaje" rows="4" placeholder="Cuéntanos qué tipo de propiedad deseas..."></textarea></div>
+      <button type="submit" class="btn-primary" id="btn-form-send" style="width:100%;text-align:center">Enviar por WhatsApp →</button>
+      <div class="form-success" id="form-success"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo-text">
+        <span id="footer-brand" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:#fff;letter-spacing:2px;">Isla Margarita</span>
+        <span style="color:var(--gold);font-size:.6rem;letter-spacing:4px;text-transform:uppercase;">Bienes y Raíces</span>
+      </div>
+      <p>Tu aliado de confianza para encontrar la propiedad perfecta en la Isla de Margarita, Venezuela.</p>
+      <div class="social-links" style="margin-top:18px">
+        <a id="footer-ig" href="#" target="_blank" title="Instagram">📷</a>
+        <a id="footer-fb" href="#" target="_blank" title="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4 id="footer-nav-lbl">Navegación</h4>
+      <ul>
+        <li><a href="#inicio"      id="footer-nav-inicio">Inicio</a></li>
+        <li><a href="#nosotros"    id="footer-nav-nosotros">Nosotros</a></li>
+        <li><a href="#propiedades" id="footer-nav-props">Propiedades</a></li>
+        <li><a href="#galeria"     id="footer-nav-galeria">Galería</a></li>
+        <li><a href="#contacto"    id="footer-nav-contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact-col">
+      <h4 id="footer-contact-lbl">Contacto</h4>
+      <p id="footer-email"></p>
+      <p id="footer-tel" style="margin-top:7px"></p>
+      <p id="footer-dir" style="margin-top:7px"></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-copy">Isla Margarita</span>. Todos los derechos reservados.</p>
+    <p style="font-size:.74rem;opacity:.5">Isla de Margarita, Venezuela 🌴</p>
+  </div>
+</footer>
+
+<!-- ═══ PROPERTY MODAL (with carousel) ═══ -->
+<div class="modal-overlay" id="prop-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-carousel" id="modal-carousel">
+      <div class="modal-carousel-track" id="modal-carousel-track"></div>
+      <button class="modal-carousel-btn prev" onclick="carouselPrev()">❮</button>
+      <button class="modal-carousel-btn next" onclick="carouselNext()">❯</button>
+      <div class="modal-carousel-counter" id="modal-carousel-counter"></div>
+      <div class="modal-carousel-dots" id="modal-carousel-dots"></div>
+    </div>
+    <div class="modal-content">
+      <div class="modal-badges">
+        <span class="modal-badge tipo" id="modal-tipo">Venta</span>
+        <span class="modal-badge ubicacion" id="modal-ubicacion"></span>
+      </div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-feats">
+        <span class="modal-feat" id="modal-hab"></span>
+        <span class="modal-feat" id="modal-banos"></span>
+        <span class="modal-feat" id="modal-m2"></span>
+      </div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-cta">
+        <a class="btn-primary" id="modal-wa" href="#" target="_blank">📱 Consultar por WhatsApp</a>
+        <a class="btn-outline-teal" href="#contacto" id="modal-form-btn" onclick="closeModal()">✉️ Enviar Formulario</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GALLERY FULLSCREEN MODAL ═══ -->
+<div class="gallery-modal" id="gallery-modal">
+  <div class="gallery-modal-header">
+    <h3 id="gallery-modal-title"></h3>
+    <button class="gallery-modal-close" onclick="closeGalleryModal()">✕</button>
+  </div>
+  <div class="gallery-modal-stage">
+    <button class="gallery-modal-nav prev" onclick="galleryModalPrev()">❮</button>
+    <div class="gallery-modal-media" id="gallery-modal-media"></div>
+    <button class="gallery-modal-nav next" onclick="galleryModalNext()">❯</button>
+  </div>
+  <div class="gallery-modal-footer">
+    <div class="gallery-modal-dots" id="gallery-modal-dots"></div>
+    <div class="gallery-modal-caption" id="gallery-modal-caption"></div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN FAB ═══ -->
+<button class="admin-fab" id="admin-fab" title="Panel de Administración">⚙️</button>
+
+<!-- ═══ ADMIN PANEL ═══ -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-drawer">
+    <div class="admin-drawer-header">
+      <h2>⚙️ Panel de Administración</h2>
+      <button class="admin-close" id="admin-close">✕</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="admin-login" id="admin-login" style="display:flex">
+      <h3>🔐 Acceso Admin</h3>
+      <p>Ingresa tu contraseña para editar el sitio.</p>
+      <input type="password" id="admin-pw" placeholder="Contraseña" autocomplete="current-password">
+      <div class="lockout-msg" id="lockout-msg"></div>
+      <p class="login-error" id="login-error" style="display:none">❌ Contraseña incorrecta.</p>
+      <button class="btn-admin-save" id="login-btn">Ingresar</button>
+      <p style="font-size:.76rem;color:var(--muted)" id="admin-pw-hint">Contraseña por defecto: admin123</p>
+    </div>
+
+    <!-- ADMIN MAIN -->
+    <div id="admin-main" style="display:none">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-section="site">🏠 Sitio</button>
+        <button class="admin-tab" data-section="list">🏘 Props</button>
+        <button class="admin-tab" data-section="gallery-list">📸 Galería</button>
+        <button class="admin-tab" data-section="preview">👁 Vista</button>
+      </div>
+
+      <!-- SITE CONFIG -->
+      <div class="admin-body admin-section" id="admin-sec-site">
+        <div class="admin-section-title">Identidad</div>
+        <div class="admin-field"><label>Nombre del negocio</label><input id="ad_nombre" type="text"></div>
+        <div class="admin-field"><label>Subtítulo</label><input id="ad_tagline" type="text"></div>
+        <div class="admin-section-title">Hero</div>
+        <div class="admin-field"><label>Título</label><input id="ad_hero_titulo" type="text"></div>
+        <div class="admin-field"><label>Palabra en cursiva</label><input id="ad_hero_titulo_em" type="text"></div>
+        <div class="admin-field"><label>Subtítulo hero</label><input id="ad_hero_subtitulo" type="text"></div>
+        <div class="admin-field"><label>📷 Imagen de fondo hero</label><input type="file" id="ad_hero_img_file" accept="image/*"><img id="ad_hero_img_preview" class="admin-hero-thumb"></div>
+        <div class="admin-field"><label>🎬 Video de fondo (MP4, sin sonido)</label><input type="file" id="ad_hero_video_file" accept="video/*"></div>
+        <div class="admin-field"><label>📷 Imagen sección parallax</label><input type="file" id="ad_parallax_file" accept="image/*"><img id="ad_parallax_preview" class="admin-img-preview"></div>
+        <div class="admin-section-title">Nosotros</div>
+        <div class="admin-field"><label>Texto de presentación</label><textarea id="ad_nosotros_texto" rows="4"></textarea></div>
+        <div class="admin-field"><label>📷 Foto Nosotros</label><input type="file" id="ad_about_img_file" accept="image/*"><img id="ad_about_img_preview" class="admin-img-preview"></div>
+        <div class="admin-section-title">Contacto</div>
+        <div class="admin-field"><label>WhatsApp</label><input id="ad_whatsapp" type="text" placeholder="+58 414 000 0000"></div>
+        <div class="admin-field"><label>Email</label><input id="ad_email" type="email"></div>
+        <div class="admin-field"><label>Teléfono</label><input id="ad_telefono" type="text"></div>
+        <div class="admin-field"><label>Dirección</label><input id="ad_direccion" type="text"></div>
+        <div class="admin-field"><label>Instagram (URL)</label><input id="ad_instagram" type="url"></div>
+        <div class="admin-field"><label>Facebook (URL)</label><input id="ad_facebook" type="url"></div>
+        <div class="admin-section-title">🔐 Seguridad</div>
+        <div class="admin-field"><label>Nueva contraseña (mínimo 4 caracteres)</label><input id="ad_password" type="text" placeholder="Dejar vacío para no cambiar"></div>
+        <button class="btn-admin-save" id="btn-save-site">💾 Guardar Configuración</button>
+      </div>
+
+      <!-- PROPS LIST -->
+      <div class="admin-body admin-section" id="admin-sec-list" style="display:none">
+        <div class="admin-section-title">Propiedades Publicadas</div>
+        <div class="admin-props-list" id="admin-props-list"></div>
+        <button class="btn-admin-add" id="btn-new-prop">＋ Agregar Propiedad</button>
+      </div>
+
+      <!-- PROP FORM (dynamic media) -->
+      <div class="admin-body admin-section" id="admin-sec-form" style="display:none">
+        <div class="admin-section-title" id="admin-prop-form-title">Nueva Propiedad</div>
+        <div class="admin-field"><label>Título *</label><input id="pf_titulo" type="text"></div>
+        <div class="admin-field"><label>Ubicación</label><input id="pf_ubicacion" type="text"></div>
+        <div class="admin-row">
+          <div class="admin-field"><label>Tipo</label><select id="pf_tipo"><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select></div>
+          <div class="admin-field"><label>Moneda</label><select id="pf_moneda"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="VES">VES (Bs)</option></select></div>
+        </div>
+        <div class="admin-field"><label>Precio (ej: $285,000)</label><input id="pf_precio" type="text"></div>
+        <div class="admin-row">
+          <div class="admin-field"><label>🛏 Habitaciones</label><input id="pf_hab" type="number" min="0"></div>
+          <div class="admin-field"><label>🚿 Baños</label><input id="pf_banos" type="number" min="0"></div>
+        </div>
+        <div class="admin-field"><label>📐 m²</label><input id="pf_m2" type="number" min="0"></div>
+
+        <div class="admin-section-title">Descripción</div>
+        <div class="admin-field">
+          <div class="rich-toolbar" id="pf-rich-toolbar">
+            <button type="button" onclick="richCmd('bold')" title="Negrita"><b>B</b></button>
+            <button type="button" onclick="richCmd('italic')" title="Cursiva"><i>I</i></button>
+            <button type="button" onclick="richCmd('underline')" title="Subrayado"><u>U</u></button>
+            <div class="rich-sep"></div>
+            <select onchange="richCmd('fontName',this.value);this.selectedIndex=0" title="Fuente">
+              <option value="">Fuente</option>
+              <option value="Inter" style="font-family:Inter">Inter</option>
+              <option value="Cormorant Garamond" style="font-family:'Cormorant Garamond'">Cormorant</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Verdana">Verdana</option>
+            </select>
+            <select onchange="richCmd('fontSize',this.value);this.selectedIndex=0" title="Tamaño">
+              <option value="">Tamaño</option>
+              <option value="1">12px</option>
+              <option value="2">14px</option>
+              <option value="3">16px</option>
+              <option value="4">18px</option>
+              <option value="5">20px</option>
+              <option value="6">24px</option>
+              <option value="7">28px</option>
+            </select>
+            <input type="color" value="#1E1E1E" onchange="richCmd('foreColor',this.value)" title="Color de texto">
+          </div>
+          <div class="rich-editor" id="pf_desc" contenteditable="true"></div>
+        </div>
+
+        <div class="admin-section-title">📷 Fotos (sin límite)</div>
+        <div class="admin-media-list" id="pf-images-list"></div>
+        <button type="button" class="btn-admin-add-media" id="btn-add-prop-img">＋ Agregar Foto</button>
+        <input type="file" id="pf-img-input" accept="image/*" multiple style="display:none">
+
+        <div class="admin-section-title">🎬 Videos (sin límite)</div>
+        <div class="admin-media-list" id="pf-videos-list"></div>
+        <div class="admin-field" style="margin-top:8px">
+          <label>URL de YouTube o archivo de video</label>
+          <div style="display:flex;gap:8px">
+            <input id="pf-video-url" type="text" placeholder="https://youtube.com/watch?v=..." style="flex:1">
+            <button type="button" class="btn-admin-add-media" onclick="addPropVideoUrl()">＋ URL</button>
+          </div>
+        </div>
+        <button type="button" class="btn-admin-add-media" id="btn-add-prop-video">＋ Agregar Video (archivo)</button>
+        <input type="file" id="pf-video-input" accept="video/*" multiple style="display:none">
+
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn-admin-save" id="btn-save-prop" style="flex:2">💾 Guardar</button>
+          <button id="btn-cancel-prop" style="flex:1;padding:13px;border:1.5px solid var(--border);color:var(--muted);border-radius:3px;font-size:.78rem;">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- GALLERY LIST -->
+      <div class="admin-body admin-section" id="admin-sec-gallery-list" style="display:none">
+        <div class="admin-section-title">Lugares y Galería</div>
+        <div class="admin-gallery-list" id="admin-gallery-list"></div>
+        <button class="btn-admin-add" id="btn-new-gallery">＋ Agregar Lugar</button>
+      </div>
+
+      <!-- GALLERY FORM (multi-media) -->
+      <div class="admin-body admin-section" id="admin-sec-gallery-form" style="display:none">
+        <div class="admin-section-title" id="admin-gallery-form-title">Nuevo Lugar</div>
+        <div class="admin-field"><label>Nombre del lugar *</label><input id="gf_titulo" type="text" placeholder="Ej: Playa El Agua"></div>
+        <div class="admin-field"><label>Categoría</label><input id="gf_categoria" type="text" placeholder="Ej: Playa, Cultura, Naturaleza, Gastronomía"></div>
+        <div class="admin-field"><label>Descripción</label><textarea id="gf_desc" rows="3"></textarea></div>
+
+        <div class="admin-section-title">📷 Fotos (sin límite – la primera será la portada)</div>
+        <div class="admin-media-list" id="gf-images-list"></div>
+        <button type="button" class="btn-admin-add-media" id="btn-add-gal-img">＋ Agregar Foto</button>
+        <input type="file" id="gf-img-input" accept="image/*" multiple style="display:none">
+
+        <div class="admin-section-title">🎬 Videos (sin límite)</div>
+        <div class="admin-media-list" id="gf-videos-list"></div>
+        <div class="admin-field" style="margin-top:8px">
+          <label>URL de YouTube o archivo de video</label>
+          <div style="display:flex;gap:8px">
+            <input id="gf-video-url" type="text" placeholder="https://youtube.com/watch?v=..." style="flex:1">
+            <button type="button" class="btn-admin-add-media" onclick="addGalVideoUrl()">＋ URL</button>
+          </div>
+        </div>
+        <button type="button" class="btn-admin-add-media" id="btn-add-gal-video">＋ Agregar Video (archivo)</button>
+        <input type="file" id="gf-video-input" accept="video/*" multiple style="display:none">
+
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn-admin-save" id="btn-save-gallery" style="flex:2">💾 Guardar</button>
+          <button id="btn-cancel-gallery" style="flex:1;padding:13px;border:1.5px solid var(--border);color:var(--muted);border-radius:3px;font-size:.78rem;">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- DEVICE PREVIEW -->
+      <div class="admin-body admin-section" id="admin-sec-preview" style="display:none">
+        <div class="admin-section-title">Vista Previa por Dispositivo</div>
+        <div class="device-btns">
+          <button class="device-btn active" data-device="pc">🖥 PC</button>
+          <button class="device-btn" data-device="tablet">📱 Tablet</button>
+          <button class="device-btn" data-device="movil">📲 Móvil</button>
+        </div>
+        <div class="preview-frame-wrap" id="preview-frame-wrap" style="border-radius:6px;overflow:hidden;border:2px solid var(--border);">
+          <iframe id="preview-frame" class="preview-frame" src="about:blank" scrolling="yes"></iframe>
+        </div>
+        <p style="font-size:.76rem;color:var(--muted);margin-top:10px;text-align:center">La vista previa muestra el sitio tal como lo verá el usuario.</p>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div>
+</div>
+
+<script src="i18n.js?v=4"></script>
+<script src="security.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
